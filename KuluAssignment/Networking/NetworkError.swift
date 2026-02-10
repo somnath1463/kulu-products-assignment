@@ -11,6 +11,7 @@ enum NetworkError: Error, LocalizedError {
     case noInternet
     case serverError
     case decodingError
+    case randomError(String)
 
     var errorDescription: String? {
         switch self {
@@ -22,6 +23,8 @@ enum NetworkError: Error, LocalizedError {
             return "Server Error"
         case .decodingError:
             return "Failed to parse data"
+        case .randomError(let localizedDescription):
+            return "\(localizedDescription)"
         }
     }
 }
