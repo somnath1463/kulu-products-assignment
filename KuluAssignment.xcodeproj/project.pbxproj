@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		823F85DE2F3C9790009C845B /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 823F85DD2F3C9790009C845B /* Kingfisher */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		823F4F422F3B9BAE00E95522 /* KuluAssignment.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KuluAssignment.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				823F85DE2F3C9790009C845B /* Kingfisher in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +70,7 @@
 			);
 			name = KuluAssignment;
 			packageProductDependencies = (
+				823F85DD2F3C9790009C845B /* Kingfisher */,
 			);
 			productName = KuluAssignment;
 			productReference = 823F4F422F3B9BAE00E95522 /* KuluAssignment.app */;
@@ -94,6 +100,9 @@
 			);
 			mainGroup = 823F4F392F3B9BAE00E95522;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				823F85DC2F3C9790009C845B /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 823F4F432F3B9BAE00E95522 /* Products */;
 			projectDirPath = "";
@@ -324,6 +333,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		823F85DC2F3C9790009C845B /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.6.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		823F85DD2F3C9790009C845B /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 823F85DC2F3C9790009C845B /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 823F4F3A2F3B9BAE00E95522 /* Project object */;
 }

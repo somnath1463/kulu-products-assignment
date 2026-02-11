@@ -35,6 +35,26 @@ struct ProductSpecs: Codable {
     let connection: String?
 }
 
+extension ProductSpecs {
+    
+    var displayableSpecs: [(key: String, value: String)] {
+        var items: [(String, String)] = []
+        
+        if let color { items.append(("Color", color)) }
+        if let weight { items.append(("Weight", weight)) }
+        if let storage { items.append(("Storage", storage)) }
+        if let battery { items.append(("Battery", battery)) }
+        if let waterproof { items.append(("Waterproof", waterproof ? "Yes" : "No")) }
+        if let screen { items.append(("Screen", screen)) }
+        if let ram { items.append(("RAM", ram)) }
+        if let capacity { items.append(("Capacity", capacity)) }
+        if let output { items.append(("Output", output)) }
+        if let connection { items.append(("Connection", connection)) }
+        
+        return items
+    }
+}
+
 // MARK: - ProductRating
 
 struct ProductRating: Codable {

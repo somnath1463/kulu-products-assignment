@@ -13,7 +13,7 @@ struct Pagination: Codable {
 
 extension Pagination {
     var hasMorePages: Bool {
-        (page * limit) < total
+        (page * limit) <= total
     }
 
     /// Next page index if available

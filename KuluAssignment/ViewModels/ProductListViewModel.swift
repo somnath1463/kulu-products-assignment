@@ -11,13 +11,14 @@ import Foundation
 final class ProductListViewModel: ObservableObject {
     
     @Published var products: [Product] = []
+    @Published var isProductFetched = false
+    @Published var paginationData: Pagination?
     @Published var isLoading = false
     @Published var error: NetworkError?
     @Published var showNoData = false
     
     private let apiService: ProductAPIServiceProtocol
     private var currentPage = 0
-    private var nextPage: Int?
     private var isFetching = false
     
     init(apiService: ProductAPIServiceProtocol = ProductAPIService()) {
@@ -28,6 +29,7 @@ final class ProductListViewModel: ObservableObject {
         currentPage = 0
         products.removeAll()
         await fetchProducts()
+        isProductFetched = true
     }
 
     func fetchProducts() async {
@@ -40,7 +42,7 @@ final class ProductListViewModel: ObservableObject {
         do {
             let response = try await apiService.fetchProducts(page: currentPage)
             products.append(contentsOf: response.data)
-            nextPage = response.pagination.nextPage
+            paginationData = response.pagination
             showNoData = products.isEmpty
             
         } catch let networkError as NetworkError {
@@ -56,13 +58,18 @@ final class ProductListViewModel: ObservableObject {
     }
 
     
-    func loadMoreIfNeeded(currentItem: Product) async {
-        guard let nextPage,
+    func loadMoreIfNeeded(currentItem: Product) {
+        guard let hasMorePages = paginationData?.hasMorePages,
+              hasMorePages,
+              !isFetching,
               currentItem.id == products.last?.id else {
             return
         }
         
-        currentPage = nextPage
-        await fetchProducts()
+        currentPage = currentPage + 1
+        
+        Task {
+            await fetchProducts()
+        }
     }
 }
